@@ -1,0 +1,2439 @@
+{
+  "api_key": "pak_live_0123456789abcdefghijABCDEFGHIJ01",
+  "cases": [
+    {
+      "name": "construct_missing_key",
+      "operation": "construct",
+      "client": {
+        "api_key": ""
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "missing_api_key",
+        "http_status": null
+      }
+    },
+    {
+      "name": "construct_user_key_refused",
+      "operation": "construct",
+      "client": {
+        "api_key": "PUSHIMO-ABCDE-FGHJK-MNPQR-STVWX"
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "unsupported_credential",
+        "http_status": null
+      }
+    },
+    {
+      "name": "construct_site_key_refused",
+      "operation": "construct",
+      "client": {
+        "api_key": "pwk_live_0123456789abcdefghijABCDEFGHIJ01"
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "unsupported_credential",
+        "http_status": null
+      }
+    },
+    {
+      "name": "construct_access_token_refused",
+      "operation": "construct",
+      "client": {
+        "api_key": "pat_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "unsupported_credential",
+        "http_status": null
+      }
+    },
+    {
+      "name": "construct_refresh_token_refused",
+      "operation": "construct",
+      "client": {
+        "api_key": "prt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "unsupported_credential",
+        "http_status": null
+      }
+    },
+    {
+      "name": "construct_http_base_url_refused",
+      "operation": "construct",
+      "client": {
+        "base_url": "http://api.example.com/v1/"
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "invalid_base_url",
+        "http_status": null
+      }
+    },
+    {
+      "name": "construct_http_localhost_allowed",
+      "operation": "construct",
+      "client": {
+        "base_url": "http://localhost:8080/v1/"
+      }
+    },
+    {
+      "name": "construct_negative_retries_refused",
+      "operation": "construct",
+      "client": {
+        "max_retries": -1
+      },
+      "expect_error": {
+        "type": "ConfigurationError",
+        "code": "invalid_option",
+        "http_status": null
+      }
+    },
+    {
+      "name": "send_minimal_uses_client_source",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "New order"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "path": "/v1/push",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": "{{uuid}}",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "body": {
+          "source": "Shop",
+          "title": "New order"
+        }
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+        "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+        "status": "queued",
+        "deduplicated": false,
+        "devices": 2,
+        "quota": {
+          "limit": 1000,
+          "remaining": 879,
+          "reset": "2026-12-01T00:00:00.000Z"
+        },
+        "rate_limit": {
+          "limit": 10,
+          "remaining": 9,
+          "reset": 1764093660
+        },
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "send_all_fields",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "source": "Backups",
+        "title": "Backup done",
+        "message": "3.2 GB in 4 min\nAll good",
+        "priority": "high",
+        "url": "https://example.com/backups/42",
+        "image_url": "https://example.com/chart.png",
+        "metadata": {
+          "job": "nightly",
+          "host": "db-1"
+        },
+        "dedupe_key": "backup-2026-11-25",
+        "devices": [
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1E"
+        ]
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "path": "/v1/push",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": "{{uuid}}",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "body": {
+          "source": "Backups",
+          "title": "Backup done",
+          "message": "3.2 GB in 4 min\nAll good",
+          "priority": "high",
+          "url": "https://example.com/backups/42",
+          "image_url": "https://example.com/chart.png",
+          "metadata": {
+            "job": "nightly",
+            "host": "db-1"
+          },
+          "dedupe_key": "backup-2026-11-25",
+          "devices": [
+            "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+            "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1E"
+          ]
+        }
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+        "devices": 2
+      }
+    },
+    {
+      "name": "send_utf8_text",
+      "operation": "send",
+      "client": {
+        "source": "Boutique"
+      },
+      "params": {
+        "title": "Nouvelle commande ✅",
+        "message": "Café crème — 3 × 4,50 € 🎉 مرحبا"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "path": "/v1/push",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": "{{uuid}}",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "body": {
+          "source": "Boutique",
+          "title": "Nouvelle commande ✅",
+          "message": "Café crème — 3 × 4,50 € 🎉 مرحبا"
+        }
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "send_metadata_scalars_become_strings",
+      "operation": "send",
+      "dynamic_only": true,
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Stock",
+        "metadata": {
+          "count": 3,
+          "low": true,
+          "off": false
+        }
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "path": "/v1/push",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": "{{uuid}}",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "body": {
+          "source": "Shop",
+          "title": "Stock",
+          "metadata": {
+            "count": "3",
+            "low": "true",
+            "off": "false"
+          }
+        }
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "send_deduplicated_replay",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "New order",
+        "dedupe_key": "order-1042"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": true,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+        "deduplicated": true
+      }
+    },
+    {
+      "name": "send_zero_devices_is_success",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 0
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_result": {
+        "devices": 0,
+        "status": "queued"
+      }
+    },
+    {
+      "name": "send_quota_remaining_zero_still_success",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "0",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_result": {
+        "quota": {
+          "limit": 1000,
+          "remaining": 0
+        }
+      }
+    },
+    {
+      "name": "send_without_quota_headers",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+        "quota": null,
+        "rate_limit": null,
+        "devices": null,
+        "request_id": null
+      }
+    },
+    {
+      "name": "send_unknown_response_fields_ignored",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 1,
+              "future_field": {
+                "x": 1
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+        "devices": 1
+      }
+    },
+    {
+      "name": "send_custom_idempotency_key",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "options": {
+        "idempotency_key": "order-1042-attempt"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "path": "/v1/push",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": "order-1042-attempt",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "body": {
+          "source": "Shop",
+          "title": "Hi"
+        }
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "send_custom_base_url",
+      "operation": "send",
+      "client": {
+        "source": "Shop",
+        "base_url": "http://localhost:8080/v1/"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "url": "http://localhost:8080/v1/push"
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "send_unknown_key_format_is_sent",
+      "operation": "send",
+      "client": {
+        "source": "Shop",
+        "api_key": "pak_test_abc"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 401,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "invalid_api_key",
+              "message": "API key missing or not recognised."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "AuthenticationError",
+        "code": "invalid_api_key",
+        "http_status": 401,
+        "message": "API key missing or not recognised.",
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "validate_missing_title",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {},
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "title"
+      }
+    },
+    {
+      "name": "validate_blank_title",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "   "
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "title"
+      }
+    },
+    {
+      "name": "validate_missing_source",
+      "operation": "send",
+      "client": {},
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "source"
+      }
+    },
+    {
+      "name": "validate_blank_source",
+      "operation": "send",
+      "client": {},
+      "params": {
+        "title": "Hi",
+        "source": " "
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "source"
+      }
+    },
+    {
+      "name": "validate_priority_enum",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "priority": "urgent"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "priority"
+      },
+      "dynamic_only": true
+    },
+    {
+      "name": "validate_url_scheme",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "url": "ftp://example.com/file"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "url"
+      }
+    },
+    {
+      "name": "validate_url_no_host",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "url": "https://"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "url"
+      }
+    },
+    {
+      "name": "validate_image_url_https_only",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "image_url": "http://example.com/a.png"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "image_url"
+      }
+    },
+    {
+      "name": "validate_devices_max_20",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "devices": [
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+          "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D"
+        ]
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "devices"
+      }
+    },
+    {
+      "name": "validate_devices_format",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "devices": [
+          "phone-1"
+        ]
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "devices"
+      }
+    },
+    {
+      "name": "validate_metadata_max_20_keys",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "metadata": {
+          "k0": "v",
+          "k1": "v",
+          "k2": "v",
+          "k3": "v",
+          "k4": "v",
+          "k5": "v",
+          "k6": "v",
+          "k7": "v",
+          "k8": "v",
+          "k9": "v",
+          "k10": "v",
+          "k11": "v",
+          "k12": "v",
+          "k13": "v",
+          "k14": "v",
+          "k15": "v",
+          "k16": "v",
+          "k17": "v",
+          "k18": "v",
+          "k19": "v",
+          "k20": "v"
+        }
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "metadata"
+      }
+    },
+    {
+      "name": "validate_metadata_key_length",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "metadata": {
+          "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"
+        }
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "metadata"
+      }
+    },
+    {
+      "name": "validate_metadata_nested_value",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "metadata": {
+          "a": {
+            "b": "c"
+          }
+        }
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "metadata"
+      },
+      "dynamic_only": true
+    },
+    {
+      "name": "validate_dedupe_key_length",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "dedupe_key": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "dedupe_key"
+      }
+    },
+    {
+      "name": "validate_unknown_field",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi",
+        "sound": "bell"
+      },
+      "responses": [],
+      "expect_attempts": 0,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": null,
+        "field": "sound"
+      },
+      "dynamic_only": true
+    },
+    {
+      "name": "validate_long_title_left_to_server",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "<b>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</b>"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "POST",
+        "path": "/v1/push",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": "{{uuid}}",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "body": {
+          "source": "Shop",
+          "title": "<b>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</b>"
+        }
+      },
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "error_400_validation",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "validation_failed",
+              "message": "title must be between 1 and 250 characters.",
+              "details": {
+                "field": "title"
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "validation_failed",
+        "http_status": 400,
+        "field": "title",
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_401_invalid_api_key",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 401,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "invalid_api_key",
+              "message": "API key missing or not recognised."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "AuthenticationError",
+        "code": "invalid_api_key",
+        "http_status": 401,
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_402_quota_exceeded",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 402,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "0",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z"
+          },
+          "body": {
+            "error": {
+              "code": "quota_exceeded",
+              "message": "Your monthly notification limit (1,000) is reached. It resets on 1 Dec.",
+              "details": {
+                "product": "api",
+                "limit": 1000,
+                "resets_at": "2026-12-01T00:00:00.000Z"
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "QuotaExceededError",
+        "code": "quota_exceeded",
+        "http_status": 402,
+        "quota": {
+          "limit": 1000,
+          "remaining": 0,
+          "reset": "2026-12-01T00:00:00.000Z"
+        },
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_403_api_key_revoked",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "api_key_revoked",
+              "message": "This key was revoked."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "PermissionDeniedError",
+        "code": "api_key_revoked",
+        "http_status": 403,
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_403_account_suspended",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "account_suspended",
+              "message": "This account is locked. Please contact Pushimo support."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "PermissionDeniedError",
+        "code": "account_suspended",
+        "http_status": 403,
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_404_not_found",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 404,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "not_found",
+              "message": "Unknown endpoint."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "NotFoundError",
+        "code": "not_found",
+        "http_status": 404,
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_405_method_not_allowed",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 405,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Allow": "GET"
+          },
+          "body": {
+            "error": {
+              "code": "method_not_allowed",
+              "message": "This method is not supported on this path."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "NotFoundError",
+        "code": "method_not_allowed",
+        "http_status": 405,
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_413_payload_too_large",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 413,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "payload_too_large",
+              "message": "The request body is larger than 64 KB."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "payload_too_large",
+        "http_status": 413,
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_422_source_cap",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "unprocessable",
+              "message": "Your plan allows 100 new source names per month. Reuse an existing source name.",
+              "details": {
+                "field": "source",
+                "limit": 100
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "unprocessable",
+        "http_status": 422,
+        "field": "source",
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_unknown_code_uses_status",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "brand_new_code",
+              "message": "Something new."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "PermissionDeniedError",
+        "code": "brand_new_code",
+        "http_status": 403,
+        "message": "Something new.",
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "error_4xx_without_envelope",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 400,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "raw_body": "<html>Bad Request</html>"
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ValidationError",
+        "code": "http_400",
+        "http_status": 400
+      }
+    },
+    {
+      "name": "retry_429_then_success",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "rate_limited",
+              "message": "Too many requests. Please try again in a moment.",
+              "details": {
+                "retry_after": 1
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 2,
+      "expect_sleeps": [
+        1
+      ],
+      "expect_same_idempotency_key": true,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "retry_429_exhausted",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "rate_limited",
+              "message": "Too many requests. Please try again in a moment.",
+              "details": {
+                "retry_after": 1
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "rate_limited",
+              "message": "Too many requests. Please try again in a moment.",
+              "details": {
+                "retry_after": 1
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "rate_limited",
+              "message": "Too many requests. Please try again in a moment.",
+              "details": {
+                "retry_after": 1
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 3,
+      "expect_sleeps": [
+        1,
+        1
+      ],
+      "expect_error": {
+        "type": "RateLimitError",
+        "code": "rate_limited",
+        "http_status": 429,
+        "retry_after": 1
+      }
+    },
+    {
+      "name": "retry_429_long_retry_after_not_retried",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "120"
+          },
+          "body": {
+            "error": {
+              "code": "rate_limited",
+              "message": "Too many requests.",
+              "details": {
+                "retry_after": 120
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_sleeps": [],
+      "expect_error": {
+        "type": "RateLimitError",
+        "code": "rate_limited",
+        "retry_after": 120
+      }
+    },
+    {
+      "name": "retry_disabled",
+      "operation": "send",
+      "client": {
+        "source": "Shop",
+        "max_retries": 0
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "rate_limited",
+              "message": "Too many requests. Please try again in a moment.",
+              "details": {
+                "retry_after": 1
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_sleeps": [],
+      "expect_error": {
+        "type": "RateLimitError"
+      }
+    },
+    {
+      "name": "retry_500_then_success_same_idempotency_key",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 500,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "server_error",
+              "message": "Something went wrong on our side. Please try again."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 2,
+      "expect_same_idempotency_key": true,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "retry_503_exhausted",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 503,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "unavailable",
+              "message": "Pushimo is temporarily unavailable."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 503,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "unavailable",
+              "message": "Pushimo is temporarily unavailable."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 503,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "unavailable",
+              "message": "Pushimo is temporarily unavailable."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 3,
+      "expect_sleeps": [
+        1,
+        1
+      ],
+      "expect_error": {
+        "type": "ServerError",
+        "code": "unavailable",
+        "http_status": 503,
+        "retry_after": 1
+      }
+    },
+    {
+      "name": "retry_502_html",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 502,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "raw_body": "<html>Bad gateway</html>"
+        },
+        {
+          "status": 502,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "raw_body": "<html>Bad gateway</html>"
+        },
+        {
+          "status": 502,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "raw_body": "<html>Bad gateway</html>"
+        }
+      ],
+      "expect_attempts": 3,
+      "expect_error": {
+        "type": "ServerError",
+        "code": "http_502",
+        "http_status": 502
+      }
+    },
+    {
+      "name": "retry_409_conflict_then_success",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 409,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "conflict",
+              "message": "The same request is still being processed."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 2,
+      "expect_same_idempotency_key": true,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "retry_network_error_then_success",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "transport": "network_error"
+        },
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-Pushimo-Quota-Limit": "1000",
+            "X-Pushimo-Quota-Remaining": "879",
+            "X-Pushimo-Quota-Reset": "2026-12-01T00:00:00.000Z",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B",
+              "source_id": "src_01JD3K8Z9Q4W5E6R7T8Y9V0A1C",
+              "status": "queued",
+              "deduplicated": false,
+              "devices": 2
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 2,
+      "expect_same_idempotency_key": true,
+      "expect_result": {
+        "id": "ntf_01JD3K8Z9Q4W5E6R7T8Y9V0A1B"
+      }
+    },
+    {
+      "name": "retry_timeout_exhausted",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "transport": "timeout"
+        },
+        {
+          "transport": "timeout"
+        },
+        {
+          "transport": "timeout"
+        }
+      ],
+      "expect_attempts": 3,
+      "expect_error": {
+        "type": "TimeoutError",
+        "code": "timeout",
+        "http_status": null
+      }
+    },
+    {
+      "name": "retry_network_error_disabled",
+      "operation": "send",
+      "client": {
+        "source": "Shop",
+        "max_retries": 0
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "transport": "network_error"
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ConnectionError",
+        "code": "connection_error",
+        "http_status": null
+      }
+    },
+    {
+      "name": "no_retry_on_400",
+      "operation": "send",
+      "client": {
+        "source": "Shop"
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "validation_failed",
+              "message": "Unknown field: x.",
+              "details": {
+                "field": "x"
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ValidationError"
+      }
+    },
+    {
+      "name": "invalid_json_on_success",
+      "operation": "send",
+      "client": {
+        "source": "Shop",
+        "max_retries": 0
+      },
+      "params": {
+        "title": "Hi"
+      },
+      "responses": [
+        {
+          "status": 202,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "raw_body": "{not json"
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "ServerError",
+        "code": "invalid_response",
+        "http_status": 202
+      }
+    },
+    {
+      "name": "account_success",
+      "operation": "account",
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "account": {
+                "id": "acc_01JD3K8Z9Q4W5E6R7T8Y9V0A1F",
+                "name": "Rachid",
+                "email": "owner@example.com"
+              },
+              "plan": {
+                "key": "api_free",
+                "name": "API Free",
+                "paid": false
+              },
+              "entitlements": {
+                "plan": "api_free",
+                "status": "active",
+                "period_start": "2026-11-01T00:00:00.000Z",
+                "period_end": "2026-12-01T00:00:00.000Z",
+                "cancel_at_period_end": false,
+                "limits": {
+                  "notifications": 1000,
+                  "send_rate_per_minute": 10
+                },
+                "usage": {
+                  "notifications": 121
+                }
+              },
+              "devices": {
+                "limit": 1,
+                "used": 1,
+                "list": [
+                  {
+                    "id": "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+                    "name": "Pixel 9",
+                    "platform": "android",
+                    "model": "Pixel 9",
+                    "push_enabled": true
+                  },
+                  {
+                    "id": "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1E",
+                    "name": "iPhone",
+                    "platform": "ios",
+                    "model": null,
+                    "push_enabled": false
+                  }
+                ]
+              },
+              "history_days": 7,
+              "upgrade_url": "https://pushimo.com/pricing/",
+              "new_thing": true
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "GET",
+        "path": "/v1/account",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Accept": "application/json",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "headers_absent": [
+          "Idempotency-Key",
+          "Content-Type"
+        ]
+      },
+      "expect_result": {
+        "account": {
+          "id": "acc_01JD3K8Z9Q4W5E6R7T8Y9V0A1F",
+          "name": "Rachid",
+          "email": "owner@example.com"
+        },
+        "plan": {
+          "key": "api_free",
+          "name": "API Free",
+          "paid": false
+        },
+        "entitlements": {
+          "plan": "api_free",
+          "status": "active",
+          "period_start": "2026-11-01T00:00:00.000Z",
+          "period_end": "2026-12-01T00:00:00.000Z",
+          "cancel_at_period_end": false,
+          "limits": {
+            "notifications": 1000,
+            "send_rate_per_minute": 10
+          },
+          "usage": {
+            "notifications": 121
+          }
+        },
+        "devices": {
+          "limit": 1,
+          "used": 1,
+          "list": [
+            {
+              "id": "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+              "name": "Pixel 9",
+              "platform": "android",
+              "model": "Pixel 9",
+              "push_enabled": true
+            },
+            {
+              "id": "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1E",
+              "name": "iPhone",
+              "platform": "ios",
+              "model": null,
+              "push_enabled": false
+            }
+          ]
+        },
+        "history_days": 7,
+        "upgrade_url": "https://pushimo.com/pricing/",
+        "request_id": "req_testrequest01"
+      }
+    },
+    {
+      "name": "account_site_key_forbidden",
+      "operation": "account",
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01"
+          },
+          "body": {
+            "error": {
+              "code": "forbidden",
+              "message": "GET /account needs an API key (pak_live_…)."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_error": {
+        "type": "PermissionDeniedError",
+        "code": "forbidden",
+        "http_status": 403
+      }
+    },
+    {
+      "name": "account_retry_on_503",
+      "operation": "account",
+      "responses": [
+        {
+          "status": 503,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "Retry-After": "1"
+          },
+          "body": {
+            "error": {
+              "code": "unavailable",
+              "message": "Pushimo is temporarily unavailable."
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        },
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "account": {
+                "id": "acc_01JD3K8Z9Q4W5E6R7T8Y9V0A1F",
+                "name": "Rachid",
+                "email": "owner@example.com"
+              },
+              "plan": {
+                "key": "api_free",
+                "name": "API Free",
+                "paid": false
+              },
+              "entitlements": {
+                "plan": "api_free",
+                "status": "active",
+                "period_start": "2026-11-01T00:00:00.000Z",
+                "period_end": "2026-12-01T00:00:00.000Z",
+                "cancel_at_period_end": false,
+                "limits": {
+                  "notifications": 1000,
+                  "send_rate_per_minute": 10
+                },
+                "usage": {
+                  "notifications": 121
+                }
+              },
+              "devices": {
+                "limit": 1,
+                "used": 1,
+                "list": [
+                  {
+                    "id": "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1D",
+                    "name": "Pixel 9",
+                    "platform": "android",
+                    "model": "Pixel 9",
+                    "push_enabled": true
+                  },
+                  {
+                    "id": "dev_01JD3K8Z9Q4W5E6R7T8Y9V0A1E",
+                    "name": "iPhone",
+                    "platform": "ios",
+                    "model": null,
+                    "push_enabled": false
+                  }
+                ]
+              },
+              "history_days": 7,
+              "upgrade_url": "https://pushimo.com/pricing/",
+              "new_thing": true
+            }
+          }
+        }
+      ],
+      "expect_attempts": 2,
+      "expect_sleeps": [
+        1
+      ],
+      "expect_result": {
+        "plan": {
+          "key": "api_free"
+        }
+      }
+    },
+    {
+      "name": "usage_success",
+      "operation": "usage",
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Request-Id": "req_testrequest01",
+            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Remaining": "9",
+            "X-RateLimit-Reset": "1764093660"
+          },
+          "body": {
+            "data": {
+              "plan": "api_free",
+              "status": "active",
+              "period_start": "2026-11-01T00:00:00.000Z",
+              "period_end": "2026-12-01T00:00:00.000Z",
+              "cancel_at_period_end": false,
+              "limits": {
+                "notifications": 1000,
+                "send_rate_per_minute": 10
+              },
+              "usage": {
+                "notifications": 121
+              }
+            },
+            "meta": {
+              "request_id": "req_testrequest01"
+            }
+          }
+        }
+      ],
+      "expect_attempts": 1,
+      "expect_request": {
+        "method": "GET",
+        "path": "/v1/usage",
+        "headers": {
+          "Authorization": "Bearer pak_live_0123456789abcdefghijABCDEFGHIJ01",
+          "Accept": "application/json",
+          "X-Pushimo-Client": "{{client}}"
+        },
+        "headers_absent": [
+          "Idempotency-Key",
+          "Content-Type"
+        ]
+      },
+      "expect_result": {
+        "plan": "api_free",
+        "status": "active",
+        "period_start": "2026-11-01T00:00:00.000Z",
+        "period_end": "2026-12-01T00:00:00.000Z",
+        "cancel_at_period_end": false,
+        "limits": {
+          "notifications": 1000,
+          "send_rate_per_minute": 10
+        },
+        "usage": {
+          "notifications": 121
+        },
+        "request_id": "req_testrequest01"
+      }
+    }
+  ]
+}
